@@ -761,7 +761,7 @@ function baseTick(){
 
   // Her dakikanın son N saniyesi sırayla: ayet, hadis, dua, duyuru (dakikada bir tanesi)
   var v=daily(VERSES,'',now), h=daily(HADITHS,'',now), d=daily(DUAS,'',now);
-  [['v',v],['h',h],['d',d]].forEach(function(x){ text('d-'+x[0], x[1][0]); text('d-'+x[0]+'s', x[1][1]); });
+  [['v',v,'ayet'],['h',h,'hadis'],['d',d,'dua']].forEach(function(x){ text('d-'+x[0], x[1][0]); text('d-'+x[0]+'s', x[1][1]); $('d-'+x[0]).parentNode.style.display = split[x[2]] ? '' : 'none'; });
   var slides=[];
   if(split.ayet) slides.push(['GÜNÜN AYETİ',v]);
   if(split.hadis) slides.push(['GÜNÜN HADİSİ',h]);
@@ -826,7 +826,7 @@ function showAlert(){
 }
 function hideAlert(){ localStorage.removeItem('camiAlertTR1'); drawAlert(); }
 // ---- İkili ekran ----
-var split = Object.assign({on:false, auto:false, fullMin:5, halfMin:2, side:'right', sec:15, poster:true, ayet:true, hadis:true, dua:true}, JSON.parse(localStorage.getItem('camiSplitTR1')||'{}'));
+var split = Object.assign({on:false, auto:false, fullMin:5, halfMin:2, side:'right', sec:15, poster:false, ayet:false, hadis:false, dua:false}, JSON.parse(localStorage.getItem('camiSplitTR1')||'{}'));
 var posters = [], shownKey = '';
 function tick(){ baseTick(); syncSplit(); }
 function text(id,v){ if($(id).textContent!==v) $(id).textContent=v; }
