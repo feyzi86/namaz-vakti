@@ -692,7 +692,7 @@ function ramazanText(now){
   var k=key(now); if(k!==ramKey){
     var h=hijriInfo(now), t='', f='';
     if(h.m===9) t='Ramazan’ın '+h.d+'. günü';
-    else for(var i=1;i<=400;i++){ var x=hijriInfo(addDays(now,i)); if(x.m===9&&x.d===1){ var d=addDays(now,i); t='Ramazan’a kalan süre: '+i+' gün'; f='Ramazan’ın 1. günü: '+d.getDate()+' '+TRMON[d.getMonth()]+' '+TRDAY[d.getDay()]; break; } }
+    else for(var i=1;i<=400;i++){ var x=hijriInfo(addDays(now,i)); if(x.m===9&&x.d===1){ var d=addDays(now,i); t='Ramazan’a kalan gün: '+i; f='Ramazan’ın 1. günü: '+d.getDate()+' '+TRMON[d.getMonth()]+' '+TRDAY[d.getDay()]; break; } }
     ramKey=k; ramTxt=t; ramFirst=f;
   }
   return (ramFirst && now.getSeconds()>=20 && now.getSeconds()<40) ? ramFirst : ramTxt;
