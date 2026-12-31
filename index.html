@@ -212,8 +212,8 @@ main{display:flex;justify-content:center;align-items:center;text-align:center}
 #nextbox #track{margin-top:calc(var(--u)*1)}
 .dark #nextbox,.dark #clockbox #hijri{text-shadow:0 2px 8px rgba(0,0,0,.3)}
 #temp{font-size:calc(var(--u)*4.4)}
-footer.ram #footer{font-size:calc(var(--u)*3.6);font-weight:700;color:var(--accent)}
-footer{min-height:calc(var(--u)*8.5)}
+footer.ram #footer{font-size:calc(var(--u)*4.6);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.02em}
+footer{min-height:calc(var(--u)*10)}
 #sp-extra:empty{display:none}
 .dark #nextbox #track{background:rgba(0,0,0,.28)}
 .dark #nextbox #fill{background:#fff}
@@ -245,7 +245,7 @@ footer{min-height:calc(var(--u)*8.5)}
   #next-label{font-size:18px}
   #next-time{font-size:46px}
   #clockbox #hijri{font-size:15px}
-  footer.ram #footer{font-size:15px}
+  footer.ram #footer{font-size:17px}
   #track{height:5px;margin-top:8px}
   #dot{width:14px;height:14px;margin:-4.5px}
   main{display:block}
@@ -806,9 +806,16 @@ function readAlert(){
 function drawAlert(){
   var a=readAlert();
   var ft = a ? a.text : (config.hijri!=='0' ? ramazanText(new Date()) : '');
-  $('footer').textContent = ft;
-  $('footer').parentNode.classList.toggle('alert', !!a);
-  $('footer').parentNode.classList.toggle('ram', !a && !!ft);
+  var fe=$('footer');
+  fe.parentNode.classList.toggle('alert', !!a);
+  fe.parentNode.classList.toggle('ram', !a && !!ft);
+  if(fe.textContent!==ft){
+    fe.textContent = ft; fe.style.fontSize=''; fe.style.textOverflow='clip';
+    var fs=parseFloat(getComputedStyle(fe).fontSize), n=0;
+    var rg=document.createRange(); rg.selectNodeContents(fe);
+    while(rg.getBoundingClientRect().width>fe.clientWidth-4 && fs>14 && n++<40){ fs-=2; fe.style.fontSize=fs+'px'; } // sığmazsa küçült
+    fe.style.textOverflow='';
+  }
   $('al-state').textContent = a ? 'Şu an ekranda: '+a.text+(a.until?' ('+hm(new Date(a.until))+' saatine kadar)':'') : 'Şu an ekranda uyarı yok.';
 }
 function quick(b){ $('al-text').value=b.textContent; }
