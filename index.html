@@ -212,9 +212,7 @@ main{display:flex;justify-content:center;align-items:center;text-align:center}
 #nextbox #track{margin-top:calc(var(--u)*1)}
 .dark #nextbox,.dark #clockbox #hijri{text-shadow:0 2px 8px rgba(0,0,0,.3)}
 #temp{font-size:calc(var(--u)*4.4)}
-footer.ram #footer{font-size:calc(var(--u)*3.2);font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.02em}
-footer.ram #footer .ram-count{display:inline-block;margin:0 .18em;font-size:1.8em;line-height:.9;font-weight:900;color:#ff9f1c;text-shadow:0 2px 10px rgba(255,145,0,.35);vertical-align:-.08em}
-body.light footer.ram #footer .ram-count{color:#e87500;text-shadow:none}
+footer.ram #footer{font-size:calc(var(--u)*4.6);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.02em}
 footer{min-height:calc(var(--u)*10)}
 #sp-extra:empty{display:none}
 .dark #nextbox #track{background:rgba(0,0,0,.28)}
@@ -812,10 +810,7 @@ function drawAlert(){
   fe.parentNode.classList.toggle('alert', !!a);
   fe.parentNode.classList.toggle('ram', !a && !!ft);
   if(fe.textContent!==ft){
-    var rm = !a && ft.match(/^(Ramazan’a kalan gün: )(\d+)$/);
-    if(rm) fe.innerHTML = rm[1] + '<span class="ram-count">' + rm[2] + '</span>';
-    else fe.textContent = ft;
-    fe.style.fontSize=''; fe.style.textOverflow='clip';
+    fe.textContent = ft; fe.style.fontSize=''; fe.style.textOverflow='clip';
     var fs=parseFloat(getComputedStyle(fe).fontSize), n=0;
     var rg=document.createRange(); rg.selectNodeContents(fe);
     while(rg.getBoundingClientRect().width>fe.clientWidth-4 && fs>14 && n++<40){ fs-=2; fe.style.fontSize=fs+'px'; } // sığmazsa küçült
