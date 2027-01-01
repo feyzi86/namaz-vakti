@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İmam-ı Azam Camii - Namaz Vakitleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--ink:#17140f;--gold:#c19a45;--soft:#8b857b;--hl:#f3e9d8;--line:rgba(193,154,69,.38)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Outfit,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums;cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px}
+.a{position:absolute}
+.card{border:2px solid var(--line);border-radius:22px}
+.caps{text-transform:uppercase;letter-spacing:.2em;color:var(--soft);font-weight:500}
+#brand{left:50px;top:28px;display:flex;align-items:center;gap:22px;font-size:64px;font-weight:600;white-space:nowrap}
+#cami{display:inline-block;transform:scaleX(1.14);transform-origin:left center}
+#hava{right:60px;top:30px;text-align:right}
+#temp{font-size:62px;font-weight:700;line-height:1}
+#durum{font-size:25px;color:var(--soft)}
+#zaman{left:55px;top:135px;width:850px;height:190px;display:flex;align-items:center;justify-content:space-between}
+#saat{font-size:142px;font-weight:700}
+#tarih{text-align:right;font-size:48px;line-height:1.35;font-weight:600}
+#hicri{color:var(--gold);font-weight:600}
+#kalan{left:940px;top:135px;width:925px;height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+#ad{font-size:36px;font-weight:600;color:var(--gold)}
+#sayac{font-size:112px;font-weight:700;color:var(--gold);line-height:1.05;display:flex;justify-content:center;align-items:center}
+#sayac i{font-style:normal;color:var(--soft);font-size:.55em;margin:0 16px}
+#liste{left:50px;top:365px;width:1820px;height:485px;padding:22px 20px}
+.sat{display:inline-flex;vertical-align:top;flex-direction:column;justify-content:center;align-items:center;gap:24px;width:15.85%;height:390px;margin:0 .18%;padding:20px 8px;border-radius:18px;font-size:43px;border:1px solid rgba(0,0,0,.045)}
+.sat span{text-transform:uppercase;letter-spacing:.06em;color:#6d675e;font-weight:600}
+.sat b{font-size:66px}
+.sat.on{background:var(--hl)}
+.sat.on span,.sat.on b{color:var(--gold)}
+.bas{display:none}
+#ramazan{left:50px;top:890px;width:1820px;height:145px;background:#e9dfc8;display:flex;align-items:center;justify-content:center;padding:0 60px;font-size:48px;font-weight:700;color:#29251d}
+#rsol{display:flex;align-items:center;justify-content:center;gap:28px}
+#rgun{font-size:142px;font-weight:800;color:#765719;line-height:1;background:#f6edda;border-radius:18px;padding:0 34px;margin-left:10px}
+#rtarih{display:none;font-size:52px;font-weight:700;color:#29251d}
+#rtarih b{color:#765719;font-size:1.12em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="a" id="brand">
+    <svg width="96" height="96" viewBox="0 0 96 96" fill="#c19a45" aria-hidden="true"><path d="M48 6l2 10c14 8 22 16 22 28 0 5-2 9-4 12H28c-2-3-4-7-4-12 0-12 8-20 22-28zM22 60h52v30H56V78a8 8 0 0 0-16 0v12H22zM6 32l6-14 6 14v58H6zM78 32l6-14 6 14v58H78z"/></svg>
+    <span id="cami"></span>
+  </div>
+  <div class="a" id="hava"><div id="temp"></div><div id="durum"></div></div>
+  <div class="a" id="zaman"><div id="saat"></div><div id="tarih"><div id="miladi"></div><div id="haftagunu"></div><div id="hicri"></div></div></div>
+  <div class="a card" id="kalan">
+    <div id="ad"></div><div id="sayac"></div>
+  </div>
+  <div class="a card" id="liste">
+    <div class="bas caps"><span>Namaz</span><span>Saat</span></div>
+    <div id="satirlar"></div>
+  </div>
+  <div class="a card" id="ramazan"><div id="rsol"><span id="rbas"></span><span id="rgun"></span></div><div id="rtarih"></div></div>
+</div>
+<script>
+var TABLE={"İstanbul": ["065008221312153217531919", "065008221313153317541920", "065008221313153317541921", "065108221314153417551921", "065108221314153517561922", "065108221315153617571923", "065108221315153717581924", "065108221316153817591925", "065108221316153918001926", "065108221316154018011927", "065108211317154018021927", "065008211317154118031928", "065008211318154218041929", "065008211318154318051930", "065008201318154418061931", "065008201319154518081932", "064908191319154618091933", "064908191319154718101934", "064908181320154818111935", "064808181320154918121936", "064808171320155018131937", "064708161320155118151938", "064708161321155318161939", "064608151321155418171940", "064608141321155518181941", "064508141321155618191942", "064508131322155718211943", "064408121322155818221945", "064308111322155918231946", "064208101322160018241947", "064208091322160118261948", "064108081323160218271949", "064008071323160318281950", "063908061323160418291951", "063808051323160518311952", "063808041323160618321953", "063708031323160718331954", "063608021323160818341955", "063508011323160918361957", "063408001323161018371958", "063307591323161118381959", "063207571323161218392000", "063007561323161318402001", "062907551323161418422002", "062807541323161518432003", "062707521323161618442004", "062607511323161718452005", "062507501323161818472006", "062307481323161918482008", "062207471323161918492009", "062107461323162018502010", "061907441323162118512011", "061807431323162218532012", "061707411323162318542013", "061507401322162418552014", "061407381322162518562015", "061207371322162518572016", "061107351322162618592018", "060907341322162719002019", "060807321322162819012020", "060607311321162919022021", "060507291321162919032022", "060307281321163019042023", "060207261321163119052024", "060007241321163219072025", "055907231320163219082027", "055707211320163319092028", "055507201320163419102029", "055407181320163419112030", "055207161319163519122031", "055007151319163619132032", "054907131319163619142034", "054707121319163719162035", "054507101318163719172036", "054307081318163819182037", "054207071318163919192038", "054007051317163919202039", "053807031317164019212041", "053607021317164019222042", "053507001317164119232043", "053306581316164119242044", "053106571316164219252045", "052906551316164219262047", "052706531315164319272048", "052506521315164319282049", "052406501315164419302050", "052206481314164419312051", "052006471314164519322053", "051806451314164519332054", "051606431314164619342055", "051406421313164619352056", "051206401313164719362058", "051006381313164719372059", "050806371312164719382100", "050706351312164819392102", "050506331312164819402103", "050306321311164919412104", "050106301311164919422106", "045906281311164919432107", "045706271311165019442108", "045506251310165019452110", "045306241310165119472111", "045106221310165119482112", "044906201310165119492114", "044706191309165219502115", "044506171309165219512117", "044406161309165219522118", "044206141309165319532119", "044006131308165319542121", "043806111308165319552122", "043606101308165419562124", "043406081308165419572125", "043206071308165419582127", "043006051307165519592128", "042806041307165520002129", "042706031307165520012131", "042506011307165520022132", "042306001307165620042134", "042105591307165620052135", "041905571306165620062137", "041705561306165720072138", "041605551306165720082140", "041405531306165720092141", "041205521306165720102143", "041005511306165820112145", "040805501306165820122146", "040705481306165820132148", "040505471306165920142149", "040305461306165920152151", "040205451306165920162152", "040005441306165920172154", "035805431306170020182155", "035705421305170020192157", "035505411305170020202158", "035405401305170120212200", "035205391305170120222201", "035105381306170120232203", "034905371306170120242204", "034805361306170220252206", "034605351306170220262207", "034505351306170220272208", "034405341306170320282210", "034205331306170320292211", "034105321306170320302213", "034005321306170320312214", "033805311306170420312215", "033705301306170420322217", "033605301306170420332218", "033505291306170520342219", "033405291307170520352221", "033305281307170520352222", "033205281307170520362223", "033105271307170620372224", "033005271307170620382225", "032905261307170620382226", "032905261308170720392227", "032805261308170720402228", "032705251308170720402229", "032705251308170720412230", "032605251308170820422231", "032605251308170820422232", "032505251309170820432233", "032505241309170820432234", "032505241309170920442234", "032405241309170920442235", "032405241309170920452236", "032405241310171020452236", "032405241310171020452237", "032405251310171020462237", "032405251310171020462237", "032405251311171020462238", "032405251311171120472238", "032405251311171120472238", "032505251311171120472238", "032505261311171120472239", "032505261312171220472239", "032605261312171220472239", "032605271312171220472239", "032705271312171220472238", "032705281312171220472238", "032805281313171220472238", "032905281313171320472238", "033005291313171320472237", "033005291313171320472237", "033105301313171320472237", "033205311314171320472236", "033305311314171320462235", "033405321314171320462235", "033505321314171320462234", "033605331314171320452233", "033705341314171320452233", "033805341315171320452232", "034005351315171320442231", "034105361315171320442230", "034205371315171320432229", "034305371315171320432228", "034505381315171320422227", "034605391315171320412226", "034705401315171320412225", "034905411315171320402224", "035005421315171320392223", "035205421316171320392221", "035305431316171220382220", "035405441316171220372219", "035605451316171220362218", "035705461316171220352216", "035905471316171220342215", "040005481316171120342213", "040205491316171120332212", "040305501316171120322210", "040505511316171120312209", "040605521316171020302207", "040805531316171020292206", "040905541315171020272204", "041105541315170920262203", "041205551315170920252201", "041405561315170820242159", "041505571315170820232158", "041705581315170720222156", "041805591315170720202154", "042006001315170620192153", "042106011315170620182151", "042306021314170520172149", "042406031314170520152147", "042606041314170420142145", "042706051314170420132144", "042906061314170320112142", "043006071314170220102140", "043206081313170220082138", "043306091313170120072136", "043506101313170020062135", "043606111313170020042133", "043806121312165920032131", "043906131312165820012129", "044106141312165720002127", "044206151312165719582125", "044306161311165619572123", "044506171311165519552121", "044606181311165419532119", "044706191311165319522118", "044906201310165219502116", "045006211310165219492114", "045206221310165119472112", "045306231309165019462110", "045406241309164919442108", "045506251309164819422106", "045706261308164719412104", "045806271308164619392102", "045906281308164519372100", "050106291307164419362058", "050206301307164319342056", "050306311307164219322055", "050406321306164119312053", "050606331306164019292051", "050706341306163919272049", "050806351305163819262047", "050906361305163619242045", "051006371305163519222043", "051206381304163419202041", "051306391304163319192039", "051406401304163219172038", "051506411303163119152036", "051606421303163019142034", "051706431302162919122032", "051906441302162719102030", "052006451302162619082028", "052106461301162519072026", "052206471301162419052025", "052306481301162319032023", "052406491300162119022021", "052506501300162019002019", "052606511300161918582018", "052706521259161818572016", "052906531259161718552014", "053006541259161518532012", "053106551258161418522011", "053206561258161318502009", "053306571258161218482007", "053406581257161118472006", "053506591257160918452004", "053607001257160818432002", "053707011257160718422001", "053807031256160618401959", "053907041256160518391957", "054007051256160318371956", "054107061256160218351954", "054207071255160118341953", "054407081255160018321951", "054507091255155918311950", "054607101255155718291948", "054707111254155618281947", "054807121254155518261945", "054907131254155418251944", "055007151254155318231943", "055107161254155218221941", "055207171254155118201940", "055307181253154918191939", "055407191253154818171937", "055507201253154718161936", "055607211253154618151935", "055707231253154518131934", "055807241253154418121932", "055907251253154318111931", "060007261253154218091930", "060107271253154118081929", "060207281253154018071928", "060307301253153918061927", "060407311253153818051926", "060507321253153718031925", "060607331253153618021924", "060807341253153518011923", "060907361253153518001922", "061007371253153417591921", "061107381253153317581920", "061207391253153217571919", "061307401253153117561918", "061407411253153117551918", "061507431253153017541917", "061607441254152917531916", "061707451254152917521915", "061807461254152817521915", "061907471254152717511914", "062007491254152717501914", "062107501255152617491913", "062207511255152617491912", "062307521255152517481912", "062407531255152517471911", "062507541256152417471911", "062607551256152417461911", "062707571256152317461910", "062807581256152317451910", "062807591257152317451910", "062908001257152317441909", "063008011258152217441909", "063108021258152217441909", "063208031258152217441909", "063308041259152217431909", "063408051259152217431909", "063508061259152217431909", "063608071300152217431909", "063608081300152217431909", "063708091301152217431909", "063808101301152217431909", "063908101302152217431909", "063908111302152217431909", "064008121302152217431909", "064108131303152217431909", "064208141303152217431910", "064208141304152317431910", "064308151304152317441910", "064408161305152317441911", "064408161305152417441911", "064508171306152417451911", "064508181306152417451912", "064608181307152517451912", "064608191307152517461913", "064708191308152617461913", "064708201308152617471914", "064808201309152717481914", "064808201309152817481915", "064908211310152817491916", "064908211310152917491916", "064908211311153017501917", "065008221311153017511917", "065008221312153117521918"]};
+var HIJ2027=["23 Recep 1448", "24 Recep 1448", "25 Recep 1448", "26 Recep 1448", "27 Recep 1448", "28 Recep 1448", "29 Recep 1448", "30 Recep 1448", "1 Şaban 1448", "2 Şaban 1448", "3 Şaban 1448", "4 Şaban 1448", "5 Şaban 1448", "6 Şaban 1448", "7 Şaban 1448", "8 Şaban 1448", "9 Şaban 1448", "10 Şaban 1448", "11 Şaban 1448", "12 Şaban 1448", "13 Şaban 1448", "14 Şaban 1448", "15 Şaban 1448", "16 Şaban 1448", "17 Şaban 1448", "18 Şaban 1448", "19 Şaban 1448", "20 Şaban 1448", "21 Şaban 1448", "22 Şaban 1448", "23 Şaban 1448", "24 Şaban 1448", "25 Şaban 1448", "26 Şaban 1448", "27 Şaban 1448", "28 Şaban 1448", "29 Şaban 1448", "30 Şaban 1448", "1 Ramazan 1448", "2 Ramazan 1448", "3 Ramazan 1448", "4 Ramazan 1448", "5 Ramazan 1448", "6 Ramazan 1448", "7 Ramazan 1448", "8 Ramazan 1448", "9 Ramazan 1448", "10 Ramazan 1448", "11 Ramazan 1448", "12 Ramazan 1448", "13 Ramazan 1448", "14 Ramazan 1448", "15 Ramazan 1448", "16 Ramazan 1448", "17 Ramazan 1448", "18 Ramazan 1448", "19 Ramazan 1448", "20 Ramazan 1448", "21 Ramazan 1448", "22 Ramazan 1448", "23 Ramazan 1448", "24 Ramazan 1448", "25 Ramazan 1448", "26 Ramazan 1448", "27 Ramazan 1448", "28 Ramazan 1448", "29 Ramazan 1448", "1 Şevval 1448", "2 Şevval 1448", "3 Şevval 1448", "4 Şevval 1448", "5 Şevval 1448", "6 Şevval 1448", "7 Şevval 1448", "8 Şevval 1448", "9 Şevval 1448", "10 Şevval 1448", "11 Şevval 1448", "12 Şevval 1448", "13 Şevval 1448", "14 Şevval 1448", "15 Şevval 1448", "16 Şevval 1448", "17 Şevval 1448", "18 Şevval 1448", "19 Şevval 1448", "20 Şevval 1448", "21 Şevval 1448", "22 Şevval 1448", "23 Şevval 1448", "24 Şevval 1448", "25 Şevval 1448", "26 Şevval 1448", "27 Şevval 1448", "28 Şevval 1448", "29 Şevval 1448", "30 Şevval 1448", "1 Zilkade 1448", "2 Zilkade 1448", "3 Zilkade 1448", "4 Zilkade 1448", "5 Zilkade 1448", "6 Zilkade 1448", "7 Zilkade 1448", "8 Zilkade 1448", "9 Zilkade 1448", "10 Zilkade 1448", "11 Zilkade 1448", "12 Zilkade 1448", "13 Zilkade 1448", "14 Zilkade 1448", "15 Zilkade 1448", "16 Zilkade 1448", "17 Zilkade 1448", "18 Zilkade 1448", "19 Zilkade 1448", "20 Zilkade 1448", "21 Zilkade 1448", "22 Zilkade 1448", "23 Zilkade 1448", "24 Zilkade 1448", "25 Zilkade 1448", "26 Zilkade 1448", "27 Zilkade 1448", "28 Zilkade 1448", "29 Zilkade 1448", "1 Zilhicce 1448", "2 Zilhicce 1448", "3 Zilhicce 1448", "4 Zilhicce 1448", "5 Zilhicce 1448", "6 Zilhicce 1448", "7 Zilhicce 1448", "8 Zilhicce 1448", "9 Zilhicce 1448", "10 Zilhicce 1448", "11 Zilhicce 1448", "12 Zilhicce 1448", "13 Zilhicce 1448", "14 Zilhicce 1448", "15 Zilhicce 1448", "16 Zilhicce 1448", "17 Zilhicce 1448", "18 Zilhicce 1448", "19 Zilhicce 1448", "20 Zilhicce 1448", "21 Zilhicce 1448", "22 Zilhicce 1448", "23 Zilhicce 1448", "24 Zilhicce 1448", "25 Zilhicce 1448", "26 Zilhicce 1448", "27 Zilhicce 1448", "28 Zilhicce 1448", "29 Zilhicce 1448", "30 Zilhicce 1448", "1 Muharrem 1449", "2 Muharrem 1449", "3 Muharrem 1449", "4 Muharrem 1449", "5 Muharrem 1449", "6 Muharrem 1449", "7 Muharrem 1449", "8 Muharrem 1449", "9 Muharrem 1449", "10 Muharrem 1449", "11 Muharrem 1449", "12 Muharrem 1449", "13 Muharrem 1449", "14 Muharrem 1449", "15 Muharrem 1449", "16 Muharrem 1449", "17 Muharrem 1449", "18 Muharrem 1449", "19 Muharrem 1449", "20 Muharrem 1449", "21 Muharrem 1449", "22 Muharrem 1449", "23 Muharrem 1449", "24 Muharrem 1449", "25 Muharrem 1449", "26 Muharrem 1449", "27 Muharrem 1449", "28 Muharrem 1449", "29 Muharrem 1449", "1 Safer 1449", "2 Safer 1449", "3 Safer 1449", "4 Safer 1449", "5 Safer 1449", "6 Safer 1449", "7 Safer 1449", "8 Safer 1449", "9 Safer 1449", "10 Safer 1449", "11 Safer 1449", "12 Safer 1449", "13 Safer 1449", "14 Safer 1449", "15 Safer 1449", "16 Safer 1449", "17 Safer 1449", "18 Safer 1449", "19 Safer 1449", "20 Safer 1449", "21 Safer 1449", "22 Safer 1449", "23 Safer 1449", "24 Safer 1449", "25 Safer 1449", "26 Safer 1449", "27 Safer 1449", "28 Safer 1449", "29 Safer 1449", "1 Rebiulevvel 1449", "2 Rebiulevvel 1449", "3 Rebiulevvel 1449", "4 Rebiulevvel 1449", "5 Rebiulevvel 1449", "6 Rebiulevvel 1449", "7 Rebiulevvel 1449", "8 Rebiulevvel 1449", "9 Rebiulevvel 1449", "10 Rebiulevvel 1449", "11 Rebiulevvel 1449", "12 Rebiulevvel 1449", "13 Rebiulevvel 1449", "14 Rebiulevvel 1449", "15 Rebiulevvel 1449", "16 Rebiulevvel 1449", "17 Rebiulevvel 1449", "18 Rebiulevvel 1449", "19 Rebiulevvel 1449", "20 Rebiulevvel 1449", "21 Rebiulevvel 1449", "22 Rebiulevvel 1449", "23 Rebiulevvel 1449", "24 Rebiulevvel 1449", "25 Rebiulevvel 1449", "26 Rebiulevvel 1449", "27 Rebiulevvel 1449", "28 Rebiulevvel 1449", "29 Rebiulevvel 1449", "30 Rebiulevvel 1449", "1 Rebiulahir 1449", "2 Rebiulahir 1449", "3 Rebiulahir 1449", "4 Rebiulahir 1449", "5 Rebiulahir 1449", "6 Rebiulahir 1449", "7 Rebiulahir 1449", "8 Rebiulahir 1449", "9 Rebiulahir 1449", "10 Rebiulahir 1449", "11 Rebiulahir 1449", "12 Rebiulahir 1449", "13 Rebiulahir 1449", "14 Rebiulahir 1449", "15 Rebiulahir 1449", "16 Rebiulahir 1449", "17 Rebiulahir 1449", "18 Rebiulahir 1449", "19 Rebiulahir 1449", "20 Rebiulahir 1449", "21 Rebiulahir 1449", "22 Rebiulahir 1449", "23 Rebiulahir 1449", "24 Rebiulahir 1449", "25 Rebiulahir 1449", "26 Rebiulahir 1449", "27 Rebiulahir 1449", "28 Rebiulahir 1449", "29 Rebiulahir 1449", "1 Cemaziyelevvel 1449", "2 Cemaziyelevvel 1449", "3 Cemaziyelevvel 1449", "4 Cemaziyelevvel 1449", "5 Cemaziyelevvel 1449", "6 Cemaziyelevvel 1449", "7 Cemaziyelevvel 1449", "8 Cemaziyelevvel 1449", "9 Cemaziyelevvel 1449", "10 Cemaziyelevvel 1449", "11 Cemaziyelevvel 1449", "12 Cemaziyelevvel 1449", "13 Cemaziyelevvel 1449", "14 Cemaziyelevvel 1449", "15 Cemaziyelevvel 1449", "16 Cemaziyelevvel 1449", "17 Cemaziyelevvel 1449", "18 Cemaziyelevvel 1449", "19 Cemaziyelevvel 1449", "20 Cemaziyelevvel 1449", "21 Cemaziyelevvel 1449", "22 Cemaziyelevvel 1449", "23 Cemaziyelevvel 1449", "24 Cemaziyelevvel 1449", "25 Cemaziyelevvel 1449", "26 Cemaziyelevvel 1449", "27 Cemaziyelevvel 1449", "28 Cemaziyelevvel 1449", "29 Cemaziyelevvel 1449", "30 Cemaziyelevvel 1449", "1 Cemaziyelahir 1449", "2 Cemaziyelahir 1449", "3 Cemaziyelahir 1449", "4 Cemaziyelahir 1449", "5 Cemaziyelahir 1449", "6 Cemaziyelahir 1449", "7 Cemaziyelahir 1449", "8 Cemaziyelahir 1449", "9 Cemaziyelahir 1449", "10 Cemaziyelahir 1449", "11 Cemaziyelahir 1449", "12 Cemaziyelahir 1449", "13 Cemaziyelahir 1449", "14 Cemaziyelahir 1449", "15 Cemaziyelahir 1449", "16 Cemaziyelahir 1449", "17 Cemaziyelahir 1449", "18 Cemaziyelahir 1449", "19 Cemaziyelahir 1449", "20 Cemaziyelahir 1449", "21 Cemaziyelahir 1449", "22 Cemaziyelahir 1449", "23 Cemaziyelahir 1449", "24 Cemaziyelahir 1449", "25 Cemaziyelahir 1449", "26 Cemaziyelahir 1449", "27 Cemaziyelahir 1449", "28 Cemaziyelahir 1449", "29 Cemaziyelahir 1449", "1 Recep 1449", "2 Recep 1449", "3 Recep 1449", "4 Recep 1449", "5 Recep 1449", "6 Recep 1449", "7 Recep 1449", "8 Recep 1449", "9 Recep 1449", "10 Recep 1449", "11 Recep 1449", "12 Recep 1449", "13 Recep 1449", "14 Recep 1449", "15 Recep 1449", "16 Recep 1449", "17 Recep 1449", "18 Recep 1449", "19 Recep 1449", "20 Recep 1449", "21 Recep 1449", "22 Recep 1449", "23 Recep 1449", "24 Recep 1449", "25 Recep 1449", "26 Recep 1449", "27 Recep 1449", "28 Recep 1449", "29 Recep 1449", "30 Recep 1449", "1 Şaban 1449", "2 Şaban 1449", "3 Şaban 1449"];
+function pad(n){ return String(n).padStart(2,'0'); }
+function key(d){ return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear(); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function hm(d){ return pad(d.getHours())+':'+pad(d.getMinutes()); }
+var CUM=[0,31,59,90,120,151,181,212,243,273,304,334];
+var HMONTHS=['Muharrem','Safer','Rebiulevvel','Rebiulahir','Cemaziyelevvel','Cemaziyelahir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
+var HF=null; try{ HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}); }catch(e){}
+var TRDAY=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+var TRMON=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function hijriInfo(d){
+  if(d.getFullYear()===2027){
+    var q=HIJ2027[CUM[d.getMonth()]+d.getDate()-1].split(' ');
+    return {text:q.join(' '), m:HMONTHS.indexOf(q[1])+1, d:+q[0]};
+  }
+  try{ var p={}; HF.formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
+    var m=parseInt(p.month,10), y=parseInt(String(p.year).replace(/\D/g,''),10), dd=parseInt(p.day,10);
+    if(!(m>=1&&m<=12)||!(y>1300&&y<1700)||!(dd>=1&&dd<=30)) return {text:'',m:0,d:0};
+    return {text:dd+' '+HMONTHS[m-1]+' '+y, m:m, d:dd}; }catch(e){ return {text:'',m:0,d:0}; }
+}
+var kayit={}; try{ kayit=JSON.parse(localStorage.getItem('camiConfigTR1')||'{}'); }catch(e){}
+var SEHIR=TABLE[kayit.city]?kayit.city:'İstanbul', DUZ=kayit.offsets||{};
+var ADLAR=['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'], ANAHTAR=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+var NAMAZ=[0,1,2,3,4,5];
+function gun(d){
+  var m=d.getMonth(), g=Math.min(d.getDate(),[31,28,31,30,31,30,31,31,30,31,30,31][m]), r=TABLE[SEHIR][CUM[m]+g-1];
+  return ADLAR.map(function(_,i){
+    var x=new Date(d); x.setHours(+r.substr(i*4,2), +r.substr(i*4+2,2)+(DUZ[ANAHTAR[i]]||0), 0, 0); return x;
+  });
+}
+function $(id){ return document.getElementById(id); }
+function yaz(id,v){ if($(id).innerHTML!==v) $(id).innerHTML=v; }
+var ramKey='', ramDateText='', ramShowDate=false;
+function ramazan(now){
+  var k=now.toDateString(); if(k===ramKey) return; ramKey=k;
+  var h=hijriInfo(now);
+  if(h.m===9){ yaz('rbas','Ramazan’ın günü'); yaz('rgun',String(h.d)); ramDateText='Hayırlı Ramazanlar'; yaz('rtarih',ramDateText); return; }
+  for(var i=1;i<=400;i++){
+    var d=addDays(now,i); d.setHours(12); var x=hijriInfo(d);
+    if(x.m===9&&x.d===1){
+      yaz('rbas','Ramazan’a kalan gün'); yaz('rgun',String(i));
+      ramDateText='Ramazan başlangıcı: <b>'+d.getDate()+' '+TRMON[d.getMonth()]+' '+d.getFullYear()+' '+TRDAY[d.getDay()]+'</b>'; yaz('rtarih',ramDateText); return;
+    }
+  }
+}
+function tick(){
+  var now=new Date(), bugun=gun(now), yarin=gun(addDays(now,1));
+  var sira=NAMAZ.filter(function(i){ return bugun[i]>now; })[0];
+  var i=sira===undefined?0:sira, hedef=sira===undefined?yarin[0]:bugun[i];
+  var s=Math.ceil((hedef-now)/1000);
+  yaz('saat',hm(now));
+  yaz('miladi',now.getDate()+' '+TRMON[now.getMonth()]+' '+now.getFullYear());
+  yaz('haftagunu',TRDAY[now.getDay()]);
+  yaz('hicri',hijriInfo(now).text);
+  yaz('ad',ADLAR[i]+' vaktine kalan süre');
+  yaz('sayac',[s/3600,s%3600/60,s%60].map(function(n){ return '<span>'+pad(Math.floor(n))+'</span>'; }).join('<i>:</i>'));
+  yaz('satirlar',NAMAZ.map(function(n){ return '<div class="sat'+(n===i?' on':'')+'"><span>'+ADLAR[n]+'</span><b>'+hm(bugun[n])+'</b></div>'; }).join(''));
+  ramazan(now);
+}
+function hava(){
+  var yer={'İstanbul':'latitude=41.01&longitude=28.98'}[SEHIR]||'latitude=41.01&longitude=28.98';
+  fetch('https://api.open-meteo.com/v1/forecast?'+yer+'&current=temperature_2m,is_day,weather_code')
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var c=j.current, k=c.weather_code;
+      var t=k===0?[c.is_day?'☀':'☾','Açık']:k<=2?[c.is_day?'⛅':'☁','Parçalı bulutlu']:k===3?['☁','Bulutlu']:k<=48?['🌫','Sisli']:k>=95?['⛈','Gök gürültülü']:(k>=71&&k<=77)||k===85||k===86?['❄','Karlı']:['🌧','Yağmurlu'];
+      yaz('temp','<span style="color:var(--gold)">'+t[0]+'</span> '+Math.round(c.temperature_2m)+'°');
+      yaz('durum',SEHIR+', '+t[1]);
+    })
+    .catch(function(){ yaz('temp',''); yaz('durum',''); });
+}
+function sigdir(){ $('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'; }
+$('cami').textContent=kayit.name||'İmam-ı Azam Camii';
+addEventListener('resize',sigdir); sigdir();
+tick(); setInterval(tick,500);
+setInterval(function(){ var a=$('rsol'), b=$('rtarih'); if(!a||!b||!ramDateText) return; ramShowDate=!ramShowDate; a.style.display=ramShowDate?'none':'flex'; b.style.display=ramShowDate?'block':'none'; b.style.textAlign='center'; },8000);
+hava(); setInterval(hava,900000);
+</script>
+</body>
+</html>
